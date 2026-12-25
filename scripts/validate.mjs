@@ -49,7 +49,7 @@ assert.ok(html.includes("flex-wrap:wrap"), "Header controls must wrap on narrow 
 assert.ok(html.includes("matchdayCopy={"), "Matchday mode must provide localized interface copy.");
 assert.ok(html.includes("JOIN MATCHDAY RITUAL") && html.includes("ПРОЙТИ РИТУАЛ МАТЧДЭЯ") && html.includes("PARTECIPA AL RITUALE"), "The matchday ritual must be available in all three languages.");
 assert.ok(html.includes("state.matchdays[matchdayFixture.id]=String(i)"), "The matchday ritual choice must be saved per fixture.");
-assert.ok(html.includes("setInterval(renderMatchday,60000)"), "The match countdown should refresh once per minute.");
+assert.ok(html.includes("setInterval(()=>{matchdayFixture=") && html.includes("},60000)"), "The match countdown and upcoming fixture should refresh once per minute.");
 assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The fixture data should be loaded from the same-origin JSON file.");
 assert.ok(html.includes('source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")'), "Only official Lazio domains may be used as fixture sources.");
 assert.equal(fixture.season, "2026/2027");

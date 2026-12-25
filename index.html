@@ -355,7 +355,7 @@
   }
   async function refreshSeasonFromApi(){
     try{
-      const response=await fetch("https://lazio-daily-data.onrender.com/api/fixtures",{cache:"no-store",signal:AbortSignal.timeout(18000)});
+      const response=await fetch("https://lazio-daily-data.onrender.com/api/fixtures",{cache:"no-store",signal:AbortSignal.timeout(75000)});
       if(!response.ok)throw new Error("Fixture API unavailable");
       const data=validateSeasonData(await response.json());
       applySeasonData(data);

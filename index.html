@@ -328,24 +328,48 @@
     $("matchdayOfficialLink").textContent=lang==="ru"?"ОФИЦИАЛЬНЫЙ КАЛЕНДАРЬ ↗":lang==="it"?"CALENDARIO UFFICIALE ↗":"OFFICIAL MATCH CENTRE ↗";
     $("matchdaySource").textContent=lang==="ru"?"Данные о матче пока недоступны. Используй официальный календарь.":lang==="it"?"Dati della partita non disponibili. Consulta il calendario ufficiale.":"Match data is temporarily unavailable. Use the official club calendar.";
   }
+  function validateSeasonData(data){
+    const source=new URL(data.sourceUrl);
+    if(data.season!=="2026/2027"||!Array.isArray(data.fixtures)||data.fixtures.length!==38||source.protocol!=="https:"||!(source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")))throw new Error("Invalid official season calendar");
+    const rounds=new Set();
+    data.fixtures.forEach(f=>{
+      if(!f.id||!f.homeTeam||!f.awayTeam||!/^202[6-7]-\d{2}-\d{2}$/.test(f.date)||!Number.isInteger(f.roundNumber)||f.roundNumber<1||f.roundNumber>38||rounds.has(f.roundNumber)||(f.kickoff&&!Number.isFinite(Date.parse(f.kickoff))))throw new Error("Invalid fixture record");
+      rounds.add(f.roundNumber);
+      if(f.status==="finished"&&(!f.score||!Number.isInteger(f.score.home)||!Number.isInteger(f.score.away)))throw new Error("Invalid match result");
+    });
+    if(rounds.size!==38)throw new Error("Incomplete round list");
+    return data;
+  }
+  function applySeasonData(data){
+    seasonData=data;
+    matchdayFixture=data.fixtures.find(f=>f.status!=="finished"&&!fixtureStarted(f))||data.fixtures.find(f=>f.status!=="finished")||null;
+    if(matchdayFixture){
+      renderMatchday();
+      if(matchdayTimer)clearInterval(matchdayTimer);
+      matchdayTimer=setInterval(()=>{
+        matchdayFixture=seasonData.fixtures.find(f=>f.status!=="finished"&&!fixtureStarted(f))||matchdayFixture;
+        renderMatchday();renderCalendar();
+      },60000);
+    }else renderMatchdayUnavailable();
+    renderCalendar();
+  }
+  async function refreshSeasonFromApi(){
+    try{
+      const response=await fetch("https://lazio-daily-data.onrender.com/api/fixtures",{cache:"no-store",signal:AbortSignal.timeout(18000)});
+      if(!response.ok)throw new Error("Fixture API unavailable");
+      const data=validateSeasonData(await response.json());
+      applySeasonData(data);
+      if(data.refresh?.warning)console.warn("LAZIO DAILY fixture refresh:",data.refresh.warning);
+    }catch(error){
+      console.info("LAZIO DAILY is using its cached fixture calendar:",error.message);
+    }
+  }
   async function loadMatchday(){
     try{
       const response=await fetch("/matchday.json",{cache:"no-cache"});
       if(!response.ok)throw new Error("Season calendar unavailable");
-      const data=await response.json(),source=new URL(data.sourceUrl);
-      if(data.season!=="2026/2027"||!Array.isArray(data.fixtures)||data.fixtures.length!==38||source.protocol!=="https:"||!(source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")))throw new Error("Invalid official season calendar");
-      const rounds=new Set();
-      data.fixtures.forEach(f=>{
-        if(!f.id||!f.homeTeam||!f.awayTeam||!/^202[6-7]-\d{2}-\d{2}$/.test(f.date)||!Number.isInteger(f.roundNumber)||f.roundNumber<1||f.roundNumber>38||rounds.has(f.roundNumber)||(f.kickoff&&!Number.isFinite(Date.parse(f.kickoff))))throw new Error("Invalid fixture record");
-        rounds.add(f.roundNumber);
-        if(f.status==="finished"&&(!f.score||!Number.isInteger(f.score.home)||!Number.isInteger(f.score.away)))throw new Error("Invalid match result");
-      });
-      if(rounds.size!==38)throw new Error("Incomplete round list");
-      seasonData=data;
-      matchdayFixture=data.fixtures.find(f=>f.status!=="finished"&&!fixtureStarted(f))||data.fixtures.find(f=>f.status!=="finished")||null;
-      if(matchdayFixture){renderMatchday();if(matchdayTimer)clearInterval(matchdayTimer);matchdayTimer=setInterval(()=>{matchdayFixture=data.fixtures.find(f=>f.status!=="finished"&&!fixtureStarted(f))||matchdayFixture;renderMatchday();renderCalendar();},60000);}
-      else renderMatchdayUnavailable();
-      renderCalendar();
+      applySeasonData(validateSeasonData(await response.json()));
+      refreshSeasonFromApi();
     }catch(error){
       console.error("LAZIO DAILY calendar:",error);
       matchdayUnavailable=true;

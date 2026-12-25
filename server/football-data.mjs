@@ -54,7 +54,7 @@ export function mapProviderMatch(match) {
 }
 
 export function mergeSeasonFixtures(fallback, providerMatches, fetchedAt = new Date().toISOString()) {
-  if (!fallback || fallback.season !== "2026/2027" || !Array.isArray(fallback.fixtures)) {
+  if (!fallback || fallback.season !== "2026/2027" || !Array.isArray(fallback.fixtures) || fallback.fixtures.length !== 38 || new Set(fallback.fixtures.map(item => item.roundNumber)).size !== 38) {
     throw new Error("A valid static 2026/27 fallback calendar is required.");
   }
   const mapped = (Array.isArray(providerMatches) ? providerMatches : [])

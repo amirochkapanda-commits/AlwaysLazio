@@ -257,7 +257,8 @@
       "kickoff": "2027-01-02T14:00:00+01:00",
       "timeZone": "Europe/Rome",
       "competition": "Serie A",
-      "status": "scheduled"
+      "status": "scheduled",
+      "venue": "Stadio Artemio Franchi"
     },
     {
       "id": "serie-a-2026-27-md18-lazio-inter",

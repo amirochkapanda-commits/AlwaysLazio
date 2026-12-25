@@ -17,4 +17,6 @@ jobs:
         with:
           node-version: 20
       - name: Validate static app
-        run: |\n          node scripts/validate.mjs\n          node scripts/test-service-worker.mjs
+        run: |
+          node scripts/validate.mjs
+          node scripts/test-service-worker.mjs

@@ -4,9 +4,11 @@ import { Script } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
+const serviceWorker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
 
 assert.ok(scripts.length >= 2, "Expected game and localization scripts.");
+new Script(serviceWorker, { filename: "sw.js" });
 for (const [index, source] of scripts.entries()) {
   new Script(source, { filename: "inline-script-" + (index + 1) + ".js" });
 }
@@ -43,6 +45,14 @@ assert.ok(html.includes("state.days[day]={quiz:state.days[day].quiz===true"), "D
 assert.ok(html.includes("@media(max-width:720px)"), "Mobile layout breakpoint is required.");
 assert.ok(html.includes("safe-area-inset-bottom"), "Bottom navigation must respect mobile safe areas.");
 assert.ok(html.includes("flex-wrap:wrap"), "Header controls must wrap on narrow screens.");
+assert.ok(html.includes('navigator.serviceWorker.register("/sw.js",{scope:"/"})'), "The page must register the offline service worker.");
+assert.ok(idSet.has("networkStatus"), "A connection status element is required.");
+assert.ok(html.includes('name="apple-mobile-web-app-capable"'), "iOS web-app metadata should be present.");
+assert.ok(serviceWorker.includes('const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg"]'), "The service worker must pre-cache the app shell.");
+assert.ok(serviceWorker.includes('request.mode === "navigate"'), "Navigation should use a network-first offline fallback.");
+assert.ok(serviceWorker.includes('url.origin !== self.location.origin'), "The service worker must ignore cross-origin requests.");
+assert.ok(serviceWorker.includes('request.method !== "GET"'), "The service worker must not cache non-GET requests.");
+assert.ok(serviceWorker.includes('key.startsWith("lazio-daily-shell-")'), "Versioned LAZIO DAILY caches should be cleaned up on activation.");
 assert.equal(manifest.name, "LAZIO DAILY");
 assert.ok(Array.isArray(manifest.icons) && manifest.icons.length > 0);
 

@@ -77,7 +77,7 @@ assert.ok(cacheNames.has("unrelated-cache"), "Unrelated site caches must be pres
 
 let offlineResponsePromise;
 handlers.fetch({
-  request: new Request(origin + "/", { mode: "navigate" }),
+  request: { url: origin + "/", method: "GET", mode: "navigate" },
   respondWith(promise) { offlineResponsePromise = promise; }
 });
 const offlineResponse = await offlineResponsePromise;
@@ -86,14 +86,14 @@ assert.equal(await offlineResponse.text(), "cached /", "Offline navigation shoul
 
 let intercepted = false;
 handlers.fetch({
-  request: new Request("https://third-party.test/image.png"),
+  request: { url: "https://third-party.test/image.png", method: "GET", mode: "no-cors" },
   respondWith() { intercepted = true; }
 });
 assert.equal(intercepted, false, "Cross-origin requests must not be intercepted.");
 
 intercepted = false;
 handlers.fetch({
-  request: new Request(origin + "/submit", { method: "POST" }),
+  request: { url: origin + "/submit", method: "POST", mode: "cors" },
   respondWith() { intercepted = true; }
 });
 assert.equal(intercepted, false, "Non-GET requests must not be cached.");

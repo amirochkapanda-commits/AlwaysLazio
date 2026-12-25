@@ -50,7 +50,12 @@ assert.ok(html.includes("matchdayCopy={"), "Matchday mode must provide localized
 assert.ok(html.includes("JOIN MATCHDAY RITUAL") && html.includes("ПРОЙТИ РИТУАЛ МАТЧДЭЯ") && html.includes("PARTECIPA AL RITUALE"), "The matchday ritual must be available in all three languages.");
 assert.ok(html.includes("state.matchdays[matchdayFixture.id]=String(i)"), "The matchday ritual choice must be saved per fixture.");
 assert.ok(html.includes("setInterval(()=>{matchdayFixture=") && html.includes("},60000)"), "The match countdown and upcoming fixture should refresh once per minute.");
-assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The fixture data should be loaded from the same-origin JSON file.");
+assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The static fixture snapshot must remain the first-load fallback.");
+assert.ok(html.includes('https://lazio-daily-data.onrender.com/api/fixtures'), "The app must use the server-side fixture API.");
+assert.ok(html.includes("async function refreshSeasonFromApi()"), "The app must refresh fixtures from the server API.");
+assert.ok(html.includes("AbortSignal.timeout(18000)"), "The API refresh must be bounded so a cold server cannot block the app.");
+assert.ok(html.includes("applySeasonData(validateSeasonData(await response.json()))"), "Static and API calendars must share validation.");
+assert.ok(!html.includes("FOOTBALL_DATA_TOKEN"), "Provider secrets must never appear in browser code.");
 assert.ok(html.includes('source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")'), "Only official Lazio domains may be used as fixture sources.");
 assert.equal(fixture.season, "2026/2027");
 assert.equal(fixture.competition, "Serie A");

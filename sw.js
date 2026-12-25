@@ -1,4 +1,4 @@
-const CACHE_NAME = "lazio-daily-shell-v2";
+const CACHE_NAME = "lazio-daily-shell-v3";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg", "/matchday.json"];
 
 self.addEventListener("install", event => {

@@ -285,9 +285,9 @@
     });
   }
   const matchdayCopy={
-    en:{next:"NEXT MATCH",past:"KICK-OFF TIME PASSED",countdown:"KICK-OFF IN",expired:"Check the official calendar for live updates and the final result.",ritual:"JOIN MATCHDAY RITUAL · +10 XP",saved:"MATCHDAY RITUAL SAVED",source:"Fixture details checked against the official S.S. Lazio calendar. Kick-off details may change.",ritualKicker:"MATCHDAY RITUAL",ritualTitle:"What are you looking forward to?",choices:["The atmosphere","The Biancoceleste colours","The team's spirit"],savedFeedback:"Your matchday choice is saved. Forza Lazio!",verified:"Verified",round:"MATCHDAY"},
-    ru:{next:"СЛЕДУЮЩИЙ МАТЧ",past:"ВРЕМЯ НАЧАЛА ПРОШЛО",countdown:"ДО НАЧАЛА",expired:"Проверь официальный календарь: там будут обновления и итоговый результат.",ritual:"ПРОЙТИ РИТУАЛ МАТЧДЭЯ · +10 XP",saved:"РИТУАЛ МАТЧДЭЯ СОХРАНЁН",source:"Данные сверены с официальным календарём S.S. Lazio. Время матча может измениться.",ritualKicker:"РИТУАЛ МАТЧДЭЯ",ritualTitle:"Чего ты больше всего ждёшь?",choices:["Атмосферы стадиона","Бело-голубых цветов","Командного духа"],savedFeedback:"Твой выбор сохранён. Forza Lazio!",verified:"Проверено",round:"ТУР"},
-    it:{next:"PROSSIMA PARTITA",past:"ORARIO DEL CALCIO D'INIZIO SUPERATO",countdown:"AL CALCIO D'INIZIO",expired:"Controlla il calendario ufficiale per aggiornamenti e risultato finale.",ritual:"PARTECIPA AL RITUALE · +10 XP",saved:"RITUALE SALVATO",source:"Dati verificati sul calendario ufficiale S.S. Lazio. L'orario può cambiare.",ritualKicker:"RITUALE PARTITA",ritualTitle:"Cosa aspetti di più?",choices:["L'atmosfera dello stadio","I colori biancocelesti","Lo spirito della squadra"],savedFeedback:"La tua scelta è stata salvata. Forza Lazio!",verified:"Verificato",round:"GIORNATA"}
+    en:{next:"NEXT MATCH",past:"KICK-OFF TIME PASSED",countdown:"KICK-OFF IN",expired:"Check the official calendar for live updates and the final result.",ritual:"JOIN MATCHDAY RITUAL · +10 XP",saved:"MATCHDAY RITUAL SAVED",source:"Fixture details checked against the official S.S. Lazio calendar. Kick-off details may change.",ritualKicker:"MATCHDAY RITUAL",ritualTitle:"What are you looking forward to?",choices:["The atmosphere","The Biancoceleste colours","The team's spirit"],savedFeedback:"Your matchday choice is saved. Forza Lazio!",verified:"Verified",round:"MATCHDAY",tbd:"TIME TO BE CONFIRMED"},
+    ru:{next:"СЛЕДУЮЩИЙ МАТЧ",past:"ВРЕМЯ НАЧАЛА ПРОШЛО",countdown:"ДО НАЧАЛА",expired:"Проверь официальный календарь: там будут обновления и итоговый результат.",ritual:"ПРОЙТИ РИТУАЛ МАТЧДЭЯ · +10 XP",saved:"РИТУАЛ МАТЧДЭЯ СОХРАНЁН",source:"Данные сверены с официальным календарём S.S. Lazio. Время матча может измениться.",ritualKicker:"РИТУАЛ МАТЧДЭЯ",ritualTitle:"Чего ты больше всего ждёшь?",choices:["Атмосферы стадиона","Бело-голубых цветов","Командного духа"],savedFeedback:"Твой выбор сохранён. Forza Lazio!",verified:"Проверено",round:"ТУР",tbd:"ВРЕМЯ УТОЧНЯЕТСЯ"},
+    it:{next:"PROSSIMA PARTITA",past:"ORARIO DEL CALCIO D'INIZIO SUPERATO",countdown:"AL CALCIO D'INIZIO",expired:"Controlla il calendario ufficiale per aggiornamenti e risultato finale.",ritual:"PARTECIPA AL RITUALE · +10 XP",saved:"RITUALE SALVATO",source:"Dati verificati sul calendario ufficiale S.S. Lazio. L'orario può cambiare.",ritualKicker:"RITUALE PARTITA",ritualTitle:"Cosa aspetti di più?",choices:["L'atmosfera dello stadio","I colori biancocelesti","Lo spirito della squadra"],savedFeedback:"La tua scelta è stata salvata. Forza Lazio!",verified:"Verificato",round:"GIORNATA",tbd:"ORARIO DA CONFERMARE"}
   };
   const matchdayLocale=()=>({ru:"ru-RU",it:"it-IT",en:"en-GB"}[document.documentElement.lang]||"en-GB");
   function renderMatchday(){
@@ -300,8 +300,8 @@
     $("matchdayHome").textContent=f.homeTeam;$("matchdayAway").textContent=f.awayTeam;
     $("matchdayCompetition").textContent=f.competition+" · "+copy.round+" "+String(f.roundNumber||"");
     $("matchdayDate").textContent=new Intl.DateTimeFormat(matchdayLocale(),{weekday:"short",day:"numeric",month:"long",year:"numeric",...(exactTime?{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome",timeZoneName:"short"}:{timeZone:"Europe/Rome"})}).format(new Date(f.date+"T12:00:00Z"))+(exactTime?"": " · "+copy.tbd);
-    $("matchdayVenue").textContent=f.venue;
-    $("matchdayCountdownLabel").textContent=past?(lang==="ru"?"СТАТУС МАТЧА":lang==="it"?"STATO DELLA PARTITA":"MATCH STATUS"):copy.countdown;
+    $("matchdayVenue").textContent=f.venue||(lang==="ru"?"Стадион: уточняется":lang==="it"?"Stadio: da confermare":"Venue: to be confirmed");
+    $("matchdayCountdownLabel").textContent=past?(lang==="ru"?"СТАТУС МАТЧА":lang==="it"?"STATO DELLA PARTITA":"MATCH STATUS"):(exactTime?copy.countdown:copy.tbd);
     if(past){$("matchdayCountdown").textContent=copy.expired;}
     else if(!exactTime){$("matchdayCountdown").textContent=copy.tbd;}
     else{
@@ -314,7 +314,7 @@
     $("matchdayRitualBtn").textContent=saved?copy.saved:copy.ritual;
     $("matchdayOfficialLink").href=f.sourceUrl;
     $("matchdayOfficialLink").textContent=lang==="ru"?"ОФИЦИАЛЬНЫЙ КАЛЕНДАРЬ ↗":lang==="it"?"CALENDARIO UFFICIALE ↗":"OFFICIAL MATCH CENTRE ↗";
-    $("matchdaySource").textContent=copy.source+" "+copy.verified+": "+f.verifiedAt+".";
+    $("matchdaySource").textContent=copy.source+" "+copy.verified+": "+seasonData.verifiedAt+".";
   }
   function renderMatchdayUnavailable(){
     const lang=document.documentElement.lang||"en";
@@ -336,7 +336,7 @@
       if(data.season!=="2026/2027"||!Array.isArray(data.fixtures)||data.fixtures.length!==38||source.protocol!=="https:"||!(source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")))throw new Error("Invalid official season calendar");
       const rounds=new Set();
       data.fixtures.forEach(f=>{
-        if(!f.id||!f.homeTeam||!f.awayTeam||!/^202[6-7]-\\d{2}-\\d{2}$/.test(f.date)||!Number.isInteger(f.roundNumber)||f.roundNumber<1||f.roundNumber>38||rounds.has(f.roundNumber)||(f.kickoff&&!Number.isFinite(Date.parse(f.kickoff))))throw new Error("Invalid fixture record");
+        if(!f.id||!f.homeTeam||!f.awayTeam||!/^202[6-7]-\d{2}-\d{2}$/.test(f.date)||!Number.isInteger(f.roundNumber)||f.roundNumber<1||f.roundNumber>38||rounds.has(f.roundNumber)||(f.kickoff&&!Number.isFinite(Date.parse(f.kickoff))))throw new Error("Invalid fixture record");
         rounds.add(f.roundNumber);
         if(f.status==="finished"&&(!f.score||!Number.isInteger(f.score.home)||!Number.isInteger(f.score.away)))throw new Error("Invalid match result");
       });

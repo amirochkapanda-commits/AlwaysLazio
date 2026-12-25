@@ -11,7 +11,7 @@ A lightweight, mobile-first daily fan ritual for Lazio supporters.
 - Russian, English and Italian interface
 - Browser-language detection on first visit, with a saved manual language choice
 - Local progress persistence in the current browser
-- Responsive layout and installable web-app manifest
+- Responsive layout, installable web-app manifest and offline app shell\n- Service worker caches the main page and static app assets after the first online visit\n- Offline indicator with Russian, English and Italian labels
 
 ## Historical content sources
 
@@ -29,7 +29,7 @@ Run:
 node scripts/validate.mjs
 ```
 
-The GitHub Actions workflow runs the same dependency-free validation on pushes and pull requests targeting `main`.
+The GitHub Actions workflow runs both checks on pushes and pull requests targeting `main`. The service-worker test simulates installation, cache cleanup and an offline page request.
 
 ## Deployment
 
@@ -37,6 +37,6 @@ The repository is connected to a Render Static Site. The publish directory is th
 
 ## Current limitations
 
-Progress is stored only in the current device/browser. There is no account system, cross-device synchronization or global leaderboard yet. Match fixtures and live scores are intentionally not fabricated.
+Progress is stored only in the current device/browser. The app shell becomes available offline after the first successful online load and service-worker installation; live fixtures, scores and server sync are not available offline. There is no account system, cross-device synchronization or global leaderboard yet. Match fixtures and live scores are intentionally not fabricated.
 
 LAZIO DAILY is an unofficial fan project and is not affiliated with or endorsed by SS Lazio. Club names and historical references belong to their respective owners.

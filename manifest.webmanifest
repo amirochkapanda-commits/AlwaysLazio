@@ -1,0 +1,17 @@
+{
+  "name": "LAZIO DAILY",
+  "short_name": "Lazio Daily",
+  "description": "Your daily Biancoceleste ritual.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071a33",
+  "theme_color": "#071a33",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

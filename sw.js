@@ -1,5 +1,5 @@
-const CACHE_NAME = "lazio-daily-shell-v1";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CACHE_NAME = "lazio-daily-shell-v2";
+const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg", "/matchday.json"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -27,6 +27,26 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname === "/matchday.json") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch {
+        return await caches.match(request)
+          || new Response("Match information is not available offline.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      }
+    })());
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith((async () => {

@@ -29,6 +29,16 @@ assert.ok(html.includes("observer.observe(document.body"), "Dynamic UI changes s
 assert.ok(html.includes("state.xp+=10"), "Successful daily tasks should award XP.");
 assert.ok(html.includes('$("modalContinue").classList.remove("hidden")'), "Feedback must stay visible until Continue.");
 assert.ok(html.includes("state.days[day].quiz=true"), "Quiz completion must be saved.");
+const quizStart = html.indexOf("const quizBank = [");
+const quizEnd = html.indexOf("const picks =", quizStart);
+assert.equal((html.slice(quizStart, quizEnd).match(/\\{q:/g) || []).length, 16, "The daily quiz should contain 16 historical questions.");
+const factsStart = html.indexOf("const facts=[");
+const factsEnd = html.indexOf("];", factsStart);
+assert.equal((html.slice(factsStart, factsEnd).match(/\\{t:/g) || []).length, 7, "The daily memory bank should contain 7 facts.");
+assert.ok(html.includes("dayNumber()%quizBank.length") && html.includes("dayNumber()%facts.length"), "Daily content rotation should use the stable date index.");
+assert.ok(html.includes("Object.assign(dictionaries.ru,") && html.includes("Object.assign(dictionaries.it,"), "Expanded content must extend both translations.");
+assert.ok(html.includes("Какой спортивной организацией изначально была «Лацио»?"), "New questions must be translated into Russian.");
+assert.ok(html.includes("Come quale tipo di società nacque originariamente la Lazio?"), "New questions must be translated into Italian.");
 assert.ok(html.includes("state.days[day]={quiz:state.days[day].quiz===true"), "Daily save data must be normalized.");
 assert.ok(html.includes("@media(max-width:720px)"), "Mobile layout breakpoint is required.");
 assert.ok(html.includes("safe-area-inset-bottom"), "Bottom navigation must respect mobile safe areas.");

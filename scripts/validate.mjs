@@ -31,10 +31,10 @@ assert.ok(html.includes('$("modalContinue").classList.remove("hidden")'), "Feedb
 assert.ok(html.includes("state.days[day].quiz=true"), "Quiz completion must be saved.");
 const quizStart = html.indexOf("const quizBank = [");
 const quizEnd = html.indexOf("const picks =", quizStart);
-assert.equal((html.slice(quizStart, quizEnd).match(/\\{q:/g) || []).length, 16, "The daily quiz should contain 16 historical questions.");
+assert.equal((html.slice(quizStart, quizEnd).match(/\{q:/g) || []).length, 16, "The daily quiz should contain 16 historical questions.");
 const factsStart = html.indexOf("const facts=[");
 const factsEnd = html.indexOf("];", factsStart);
-assert.equal((html.slice(factsStart, factsEnd).match(/\\{t:/g) || []).length, 7, "The daily memory bank should contain 7 facts.");
+assert.equal((html.slice(factsStart, factsEnd).match(/\{t:/g) || []).length, 7, "The daily memory bank should contain 7 facts.");
 assert.ok(html.includes("dayNumber()%quizBank.length") && html.includes("dayNumber()%facts.length"), "Daily content rotation should use the stable date index.");
 assert.ok(html.includes("Object.assign(dictionaries.ru,") && html.includes("Object.assign(dictionaries.it,"), "Expanded content must extend both translations.");
 assert.ok(html.includes("Какой спортивной организацией изначально была «Лацио»?"), "New questions must be translated into Russian.");

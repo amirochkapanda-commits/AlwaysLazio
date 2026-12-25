@@ -27,6 +27,7 @@ Run:
 
 ```bash
 node scripts/validate.mjs
+node scripts/test-service-worker.mjs
 ```
 
 The GitHub Actions workflow runs both checks on pushes and pull requests targeting `main`. The service-worker test simulates installation, cache cleanup and an offline page request.

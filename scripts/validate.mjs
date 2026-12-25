@@ -49,7 +49,7 @@ assert.ok(html.includes("flex-wrap:wrap"), "Header controls must wrap on narrow 
 assert.ok(html.includes("matchdayCopy={"), "Matchday mode must provide localized interface copy.");
 assert.ok(html.includes("JOIN MATCHDAY RITUAL") && html.includes("ПРОЙТИ РИТУАЛ МАТЧДЭЯ") && html.includes("PARTECIPA AL RITUALE"), "The matchday ritual must be available in all three languages.");
 assert.ok(html.includes("state.matchdays[matchdayFixture.id]=String(i)"), "The matchday ritual choice must be saved per fixture.");
-assert.ok(html.includes("setInterval(()=>{matchdayFixture=") && html.includes("},60000)"), "The match countdown and upcoming fixture should refresh once per minute.");
+assert.ok(html.includes("setInterval(()=>{") && html.includes("renderMatchday();renderCalendar();") && html.includes("},60000)"), "The match countdown and upcoming fixture should refresh once per minute.");
 assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The static fixture snapshot must remain the first-load fallback.");
 assert.ok(html.includes('https://lazio-daily-data.onrender.com/api/fixtures'), "The app must use the server-side fixture API.");
 assert.ok(html.includes("async function refreshSeasonFromApi()"), "The app must refresh fixtures from the server API.");

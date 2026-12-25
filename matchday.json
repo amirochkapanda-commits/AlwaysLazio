@@ -1,15 +1,494 @@
 {
-  "id": "serie-a-2026-27-md17-fiorentina-lazio",
-  "homeTeam": "Fiorentina",
-  "awayTeam": "Lazio",
+  "season": "2026/2027",
   "competition": "Serie A",
-  "round": "Matchday 17",
-  "kickoff": "2027-01-02T14:00:00+01:00",
   "timeZone": "Europe/Rome",
-  "venue": "Stadio Artemio Franchi",
-  "sourceName": "S.S. Lazio official calendar",
+  "sourceName": "Lega Serie A and S.S. Lazio official calendars",
   "sourceUrl": "https://www.sslazio.it/en/team/lazio/calendario",
+  "secondarySourceUrl": "https://www.legaseriea.it/team/lazio/schedule",
   "verifiedAt": "2026-12-26",
-  "note": "Kick-off time and venue may change. Check the official club calendar before matchday.",
-  "roundNumber": 17
+  "note": "Historical scores and the published fixture list are transcribed from official league/club calendar sources. Kick-off times are included only where confirmed in the current official Lazio calendar; all other times remain null until officially announced.",
+  "fixtures": [
+    {
+      "id": "serie-a-2026-27-md1-bologna-lazio",
+      "roundNumber": 1,
+      "date": "2026-08-24",
+      "homeTeam": "Bologna",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md2-lazio-genoa",
+      "roundNumber": 2,
+      "date": "2026-08-30",
+      "homeTeam": "Lazio",
+      "awayTeam": "Genoa",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md3-udinese-lazio",
+      "roundNumber": 3,
+      "date": "2026-09-07",
+      "homeTeam": "Udinese",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md4-lazio-milan",
+      "roundNumber": 4,
+      "date": "2026-09-12",
+      "homeTeam": "Lazio",
+      "awayTeam": "Milan",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md5-venezia-lazio",
+      "roundNumber": 5,
+      "date": "2026-09-19",
+      "homeTeam": "Venezia",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md6-lazio-monza",
+      "roundNumber": 6,
+      "date": "2026-10-11",
+      "homeTeam": "Lazio",
+      "awayTeam": "Monza",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md7-juventus-lazio",
+      "roundNumber": 7,
+      "date": "2026-10-18",
+      "homeTeam": "Juventus",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 0,
+        "away": 3
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md8-lazio-parma",
+      "roundNumber": 8,
+      "date": "2026-10-24",
+      "homeTeam": "Lazio",
+      "awayTeam": "Parma",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md9-sassuolo-lazio",
+      "roundNumber": 9,
+      "date": "2026-10-27",
+      "homeTeam": "Sassuolo",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 6
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md10-lazio-cagliari",
+      "roundNumber": 10,
+      "date": "2026-11-01",
+      "homeTeam": "Lazio",
+      "awayTeam": "Cagliari",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md11-napoli-lazio",
+      "roundNumber": 11,
+      "date": "2026-11-08",
+      "homeTeam": "Napoli",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md12-lazio-lecce",
+      "roundNumber": 12,
+      "date": "2026-11-21",
+      "homeTeam": "Lazio",
+      "awayTeam": "Lecce",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 3,
+        "away": 0
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md13-torino-lazio",
+      "roundNumber": 13,
+      "date": "2026-11-28",
+      "homeTeam": "Torino",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 1,
+        "away": 2
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md14-lazio-atalanta",
+      "roundNumber": 14,
+      "date": "2026-12-06",
+      "homeTeam": "Lazio",
+      "awayTeam": "Atalanta",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md15-lazio-roma",
+      "roundNumber": 15,
+      "date": "2026-12-13",
+      "homeTeam": "Lazio",
+      "awayTeam": "Roma",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md16-frosinone-lazio",
+      "roundNumber": 16,
+      "date": "2026-12-18",
+      "homeTeam": "Frosinone",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "finished",
+      "score": {
+        "home": 2,
+        "away": 6
+      }
+    },
+    {
+      "id": "serie-a-2026-27-md17-fiorentina-lazio",
+      "roundNumber": 17,
+      "date": "2027-01-02",
+      "homeTeam": "Fiorentina",
+      "awayTeam": "Lazio",
+      "kickoff": "2027-01-02T14:00:00+01:00",
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md18-lazio-inter",
+      "roundNumber": 18,
+      "date": "2027-01-06",
+      "homeTeam": "Lazio",
+      "awayTeam": "Inter",
+      "kickoff": "2027-01-06T19:45:00+01:00",
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md19-como-lazio",
+      "roundNumber": 19,
+      "date": "2027-01-10",
+      "homeTeam": "Como",
+      "awayTeam": "Lazio",
+      "kickoff": "2027-01-10T11:30:00+01:00",
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md20-lazio-bologna",
+      "roundNumber": 20,
+      "date": "2027-01-16",
+      "homeTeam": "Lazio",
+      "awayTeam": "Bologna",
+      "kickoff": "2027-01-16T17:00:00+01:00",
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md21-monza-lazio",
+      "roundNumber": 21,
+      "date": "2027-01-25",
+      "homeTeam": "Monza",
+      "awayTeam": "Lazio",
+      "kickoff": "2027-01-25T19:45:00+01:00",
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md22-lazio-venezia",
+      "roundNumber": 22,
+      "date": "2027-01-31",
+      "homeTeam": "Lazio",
+      "awayTeam": "Venezia",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md23-atalanta-lazio",
+      "roundNumber": 23,
+      "date": "2027-02-07",
+      "homeTeam": "Atalanta",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md24-cagliari-lazio",
+      "roundNumber": 24,
+      "date": "2027-02-14",
+      "homeTeam": "Cagliari",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md25-lazio-napoli",
+      "roundNumber": 25,
+      "date": "2027-02-21",
+      "homeTeam": "Lazio",
+      "awayTeam": "Napoli",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md26-genoa-lazio",
+      "roundNumber": 26,
+      "date": "2027-02-28",
+      "homeTeam": "Genoa",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md27-lazio-frosinone",
+      "roundNumber": 27,
+      "date": "2027-03-07",
+      "homeTeam": "Lazio",
+      "awayTeam": "Frosinone",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md28-lazio-juventus",
+      "roundNumber": 28,
+      "date": "2027-03-14",
+      "homeTeam": "Lazio",
+      "awayTeam": "Juventus",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md29-parma-lazio",
+      "roundNumber": 29,
+      "date": "2027-03-21",
+      "homeTeam": "Parma",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md30-lecce-lazio",
+      "roundNumber": 30,
+      "date": "2027-04-04",
+      "homeTeam": "Lecce",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md31-lazio-torino",
+      "roundNumber": 31,
+      "date": "2027-04-11",
+      "homeTeam": "Lazio",
+      "awayTeam": "Torino",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md32-roma-lazio",
+      "roundNumber": 32,
+      "date": "2027-04-18",
+      "homeTeam": "Roma",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md33-lazio-como",
+      "roundNumber": 33,
+      "date": "2027-04-25",
+      "homeTeam": "Lazio",
+      "awayTeam": "Como",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md34-milan-lazio",
+      "roundNumber": 34,
+      "date": "2027-05-02",
+      "homeTeam": "Milan",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md35-lazio-sassuolo",
+      "roundNumber": 35,
+      "date": "2027-05-09",
+      "homeTeam": "Lazio",
+      "awayTeam": "Sassuolo",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md36-lazio-udinese",
+      "roundNumber": 36,
+      "date": "2027-05-16",
+      "homeTeam": "Lazio",
+      "awayTeam": "Udinese",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md37-inter-lazio",
+      "roundNumber": 37,
+      "date": "2027-05-23",
+      "homeTeam": "Inter",
+      "awayTeam": "Lazio",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    },
+    {
+      "id": "serie-a-2026-27-md38-lazio-fiorentina",
+      "roundNumber": 38,
+      "date": "2027-05-30",
+      "homeTeam": "Lazio",
+      "awayTeam": "Fiorentina",
+      "kickoff": null,
+      "timeZone": "Europe/Rome",
+      "competition": "Serie A",
+      "status": "scheduled"
+    }
+  ]
 }

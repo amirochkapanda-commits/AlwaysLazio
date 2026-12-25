@@ -53,7 +53,7 @@ assert.ok(html.includes("setInterval(()=>{") && html.includes("renderMatchday();
 assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The static fixture snapshot must remain the first-load fallback.");
 assert.ok(html.includes('https://lazio-daily-data.onrender.com/api/fixtures'), "The app must use the server-side fixture API.");
 assert.ok(html.includes("async function refreshSeasonFromApi()"), "The app must refresh fixtures from the server API.");
-assert.ok(html.includes("AbortSignal.timeout(18000)"), "The API refresh must be bounded so a cold server cannot block the app.");
+assert.ok(html.includes("AbortSignal.timeout(75000)"), "The API refresh must be bounded so a cold server cannot block the app.");
 assert.ok(html.includes("applySeasonData(validateSeasonData(await response.json()))"), "Static and API calendars must share validation.");
 assert.ok(!html.includes("FOOTBALL_DATA_TOKEN"), "Provider secrets must never appear in browser code.");
 assert.ok(html.includes('source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")'), "Only official Lazio domains may be used as fixture sources.");

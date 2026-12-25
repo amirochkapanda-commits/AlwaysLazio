@@ -17,6 +17,7 @@ A lightweight, mobile-first daily fan ritual for Lazio supporters.
 - Matchday mode with the next Lazio fixture, localized countdown when a kick-off time is confirmed, and a one-time supporter ritual
 - Full in-app 2026/27 Serie A calendar with all 38 Lazio rounds, completed results, date/time display, and upcoming/results filters
 - Official league/club calendar sources; unconfirmed kick-off times are shown as TBC rather than guessed
+- Server-side football-data.org integration with a six-hour refresh interval and static/offline fallback
 
 ## Historical content sources
 
@@ -35,7 +36,7 @@ node scripts/validate.mjs
 node scripts/test-service-worker.mjs
 ```
 
-The GitHub Actions workflow runs both checks on pushes and pull requests targeting `main`. The service-worker test simulates installation, cache cleanup, offline page loading and fixture-data refresh/fallback. The static validator checks all 38 season fixtures, unique rounds, completed results, unconfirmed-time handling, official source domains, multilingual labels and mobile layout markers.
+The GitHub Actions workflow runs the static validator, service-worker tests and football-data mapping tests on pushes and pull requests targeting `main`. The service-worker test simulates installation, cache cleanup, offline page loading and fixture-data refresh/fallback. The static validator checks all 38 season fixtures, unique rounds, completed results, unconfirmed-time handling, server API wiring, secret isolation, official source domains, multilingual labels and mobile layout markers.
 
 ## Deployment
 
@@ -43,6 +44,6 @@ The repository is connected to a Render Static Site. The publish directory is th
 
 ## Current limitations
 
-Progress is stored only in the current device/browser. The app shell becomes available offline after the first successful online load and service-worker installation; live fixtures, scores and server sync are not available offline. There is no account system, cross-device synchronization or global leaderboard yet. The full 2026/27 Lazio Serie A schedule is stored in `matchday.json` and rendered inside the app. Results for completed rounds and confirmed dates are included. Kick-off times that have not been officially published remain `null` and display as TBC. This dataset is a verified snapshot, not a live feed: update it when official sources publish changes. There is no automatic fixture provider or live-score feed.
+Progress is stored only in the current device/browser. The app shell becomes available offline after the first successful online load and service-worker installation; live fixtures, scores and server sync are not available offline. There is no account system, cross-device synchronization or global leaderboard yet. The full 2026/27 Lazio Serie A schedule is stored in `matchday.json` and rendered inside the app. Results for completed rounds and confirmed dates are included. Kick-off times that have not been officially published remain `null` and display as TBC. This dataset remains the offline fallback. The `lazio-daily-data` Render web service can refresh it from football-data.org every six hours when `FOOTBALL_DATA_TOKEN` is configured. The free provider tier delays scores and schedule updates; this is not a live-score feed. If the provider is unavailable, the app keeps using the bundled snapshot.
 
 LAZIO DAILY is an unofficial fan project and is not affiliated with or endorsed by SS Lazio. Club names and historical references belong to their respective owners.

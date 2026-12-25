@@ -357,6 +357,20 @@
   Object.assign(dictionaries.ru,{"Società Sportiva Lazio was founded in Rome on 9 January 1900. It began as a sporting club dedicated to running.":"Società Sportiva Lazio была основана в Риме 9 января 1900 года как спортивное общество, изначально занимавшееся бегом."});
   Object.assign(dictionaries.it,{"Società Sportiva Lazio was founded in Rome on 9 January 1900. It began as a sporting club dedicated to running.":"La Società Sportiva Lazio fu fondata a Roma il 9 gennaio 1900 come società sportiva inizialmente dedicata alla corsa."});
 
+  Object.assign(dictionaries.ru,{
+    "LAZIO MATCHDAY":"ДЕНЬ МАТЧА «ЛАЦИО»",
+    "Next match":"Ближайшая игра",
+    "NEXT MATCH":"СЛЕДУЮЩИЙ МАТЧ",
+    "OFFICIAL MATCH CENTRE ↗":"ОФИЦИАЛЬНЫЙ ЦЕНТР МАТЧА ↗",
+    "MATCHDAY":"МАТЧ"
+  });
+  Object.assign(dictionaries.it,{
+    "LAZIO MATCHDAY":"GIORNO PARTITA LAZIO",
+    "Next match":"Prossima partita",
+    "NEXT MATCH":"PROSSIMA PARTITA",
+    "OFFICIAL MATCH CENTRE ↗":"CENTRO PARTITA UFFICIALE ↗",
+    "MATCHDAY":"PARTITA"
+  });
   let language;
   try { language=localStorage.getItem("lazioDaily.lang"); } catch {}
   if(!["en","ru","it"].includes(language)){

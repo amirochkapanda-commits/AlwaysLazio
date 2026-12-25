@@ -20,7 +20,7 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">🦅</div><div><div class="brand-name">LAZIO DAILY</div><div class="brand-sub">YOUR DAILY BIANCOCELESTE RITUAL</div></div></div>
-      <div class="date-pill" id="todayDate">TODAY</div>
+      <div style="display:flex;align-items:center;gap:8px"><select id="languageSelect" aria-label="Language" style="background:#102f53;color:white;border:1px solid var(--line);border-radius:9px;padding:8px"><option value="en">EN</option><option value="ru">RU</option><option value="it">IT</option></select><div class="date-pill" id="todayDate">TODAY</div></div>
     </header>
 
     <section class="hero">
@@ -180,5 +180,53 @@
   render();
 })();
 </script>
-</body>
+
+<script>
+(function(){
+const dict={
+ru:{
+"YOUR DAILY BIANCOCELESTE RITUAL":"ТВОЙ ЕЖЕДНЕВНЫЙ РИТУАЛ BIANCOCELESTE",
+"A little piece of the Biancoceleste world, every day. Take a quick challenge, collect club memories and keep your Lazio streak alive.":"Каждый день — маленькая часть мира «Лацио». Выполняй короткие задания, собирай воспоминания о клубе и поддерживай свою серию.",
+"START TODAY'S CHALLENGE":"НАЧАТЬ СЕГОДНЯШНИЕ ЗАДАНИЯ",
+"Total XP":"Всего XP","Every answer counts":"Каждый ответ имеет значение","Day streak":"Серия дней","Your daily ritual":"Твой ежедневный ритуал","Memories":"Воспоминания","Build your collection":"Собирай коллекцию",
+"YOUR DAILY RITUAL":"ТВОЙ ЕЖЕДНЕВНЫЙ РИТУАЛ","Today's Lazio":"Сегодня с «Лацио»","Three small moments. One big passion.":"Три небольших момента. Одна большая страсть.",
+"Question of the day":"Вопрос дня","One question about the history and identity of Lazio.":"Один вопрос об истории и идентичности «Лацио».","PLAY QUIZ":"ПРОЙТИ ВИКТОРИНУ",
+"A Lazio memory":"Воспоминание о «Лацио»","Discover a moment from the club's story and save it.":"Открой момент из истории клуба и сохрани его.","REVEAL MEMORY":"ОТКРЫТЬ ВОСПОМИНАНИЕ",
+"Your Biancoceleste pick":"Твой выбор Biancoceleste","Choose what makes being a Lazio supporter special to you.":"Выбери, что для тебя особенного в поддержке «Лацио».","MAKE YOUR PICK":"СДЕЛАТЬ ВЫБОР",
+"YOUR COLLECTION":"ТВОЯ КОЛЛЕКЦИЯ","Lazio memories":"Воспоминания о «Лацио»","Small pieces of a great history.":"Маленькие фрагменты великой истории.",
+"HOME":"ГЛАВНАЯ","DAILY":"ЗАДАНИЯ","COLLECTION":"КОЛЛЕКЦИЯ","PROGRESS":"ПРОГРЕСС","CONTINUE":"ПРОДОЛЖИТЬ",
+"Question of the day":"Вопрос дня","The first Scudetto":"Первое скудетто","The Eagle":"Орёл","The symbol of Lazio":"Символ «Лацио»","The colours and the identity":"Цвета и идентичность клуба","The home in Rome":"Домашний стадион в Риме",
+"Unlock at 30 XP":"Открывается при 30 XP","Unlock at 60 XP":"Открывается при 60 XP","Unlock at 90 XP":"Открывается при 90 XP"
+},
+it:{
+"YOUR DAILY BIANCOCELESTE RITUAL":"IL TUO RITUALE BIANCOCELESTE QUOTIDIANO",
+"A little piece of the Biancoceleste world, every day. Take a quick challenge, collect club memories and keep your Lazio streak alive.":"Ogni giorno, un piccolo pezzo del mondo biancoceleste. Completa una sfida veloce, colleziona ricordi del club e mantieni viva la tua serie.",
+"START TODAY'S CHALLENGE":"INIZIA LE SFIDE DI OGGI",
+"Total XP":"XP totali","Every answer counts":"Ogni risposta conta","Day streak":"Giorni consecutivi","Your daily ritual":"Il tuo rituale quotidiano","Memories":"Ricordi","Build your collection":"Costruisci la tua collezione",
+"YOUR DAILY RITUAL":"IL TUO RITUALE QUOTIDIANO","Today's Lazio":"La Lazio di oggi","Three small moments. One big passion.":"Tre piccoli momenti. Una grande passione.",
+"Question of the day":"La domanda del giorno","One question about the history and identity of Lazio.":"Una domanda sulla storia e l'identità della Lazio.","PLAY QUIZ":"GIOCA AL QUIZ",
+"A Lazio memory":"Un ricordo della Lazio","Discover a moment from the club's story and save it.":"Scopri un momento della storia del club e conservalo.","REVEAL MEMORY":"SCOPRI IL RICORDO",
+"Your Biancoceleste pick":"La tua scelta biancoceleste","Choose what makes being a Lazio supporter special to you.":"Scegli cosa rende speciale per te essere tifoso della Lazio.","MAKE YOUR PICK":"FAI LA TUA SCELTA",
+"YOUR COLLECTION":"LA TUA COLLEZIONE","Lazio memories":"Ricordi della Lazio","Small pieces of a great history.":"Piccoli frammenti di una grande storia.",
+"HOME":"HOME","DAILY":"OGGI","COLLECTION":"COLLEZIONE","PROGRESS":"PROGRESSI","CONTINUE":"CONTINUA",
+"The first Scudetto":"Il primo Scudetto","The Eagle":"L'Aquila","The symbol of Lazio":"Il simbolo della Lazio","The colours and the identity":"I colori e l'identità","The home in Rome":"La casa a Roma"
+}};
+let language=localStorage.getItem("lazioDaily.lang")||"en";
+function apply(){
+const d=dict[language]||{};
+document.documentElement.lang=language;
+document.querySelectorAll("body *").forEach(el=>{
+if(el.children.length===0){
+const original=el.dataset.originalText||(el.dataset.originalText=el.textContent.trim());
+if(d[original])el.textContent=d[original];
+else if(language==="en")el.textContent=original;
+}
+});
+}
+const select=document.getElementById("languageSelect");
+select.value=language;
+select.addEventListener("change",()=>{language=select.value;localStorage.setItem("lazioDaily.lang",language);apply();});
+apply();
+})();
+</script></body>
 </html>

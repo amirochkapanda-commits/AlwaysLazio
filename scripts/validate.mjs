@@ -5,6 +5,7 @@ import { Script } from "node:vm";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 const serviceWorker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+const fixture = JSON.parse(readFileSync(new URL("../matchday.json", import.meta.url), "utf8"));
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
 
 assert.ok(scripts.length >= 2, "Expected game and localization scripts.");
@@ -19,7 +20,7 @@ const idSet = new Set(ids);
 const referencedIds = [...scripts.join("\n").matchAll(/\$\("([A-Za-z0-9_-]+)"\)/g)].map(match => match[1]);
 for (const id of referencedIds) assert.ok(idSet.has(id), "Script references missing element #" + id);
 
-for (const id of ["languageSelect", "startToday", "cardQuiz", "cardMemory", "cardPick", "collection", "modalBackdrop", "modalContinue", "xpTrack"]) {
+for (const id of ["languageSelect", "startToday", "cardQuiz", "cardMemory", "cardPick", "collection", "modalBackdrop", "modalContinue", "xpTrack", "matchdayPanel", "matchdayTitle", "matchdayStatus", "matchdayHome", "matchdayAway", "matchdayCompetition", "matchdayDate", "matchdayVenue", "matchdayCountdown", "matchdayRitualBtn", "matchdayOfficialLink"]) {
   assert.ok(idSet.has(id), "Required app element #" + id + " is missing.");
 }
 for (const code of ["en", "ru", "it"]) assert.ok(html.includes('<option value="' + code + '">'), "Missing " + code + " language option.");
@@ -45,10 +46,26 @@ assert.ok(html.includes("state.days[day]={quiz:state.days[day].quiz===true"), "D
 assert.ok(html.includes("@media(max-width:720px)"), "Mobile layout breakpoint is required.");
 assert.ok(html.includes("safe-area-inset-bottom"), "Bottom navigation must respect mobile safe areas.");
 assert.ok(html.includes("flex-wrap:wrap"), "Header controls must wrap on narrow screens.");
+assert.ok(html.includes("matchdayCopy={"), "Matchday mode must provide localized interface copy.");
+assert.ok(html.includes("JOIN MATCHDAY RITUAL") && html.includes("ПРОЙТИ РИТУАЛ МАТЧДЭЯ") && html.includes("PARTECIPA AL RITUALE"), "The matchday ritual must be available in all three languages.");
+assert.ok(html.includes("state.matchdays[matchdayFixture.id]=String(i)"), "The matchday ritual choice must be saved per fixture.");
+assert.ok(html.includes("setInterval(renderMatchday,60000)"), "The match countdown should refresh once per minute.");
+assert.ok(html.includes('fetch("/matchday.json",{cache:"no-cache"})'), "The fixture data should be loaded from the same-origin JSON file.");
+assert.ok(html.includes('source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")'), "Only official Lazio domains may be used as fixture sources.");
+assert.equal(fixture.id, "serie-a-2026-27-md17-fiorentina-lazio");
+assert.equal(fixture.homeTeam, "Fiorentina");
+assert.equal(fixture.awayTeam, "Lazio");
+assert.equal(fixture.roundNumber, 17);
+assert.equal(fixture.kickoff, "2027-01-02T14:00:00+01:00");
+assert.equal(fixture.timeZone, "Europe/Rome");
+assert.equal(fixture.venue, "Stadio Artemio Franchi");
+assert.equal(new URL(fixture.sourceUrl).hostname, "www.sslazio.it");
+assert.ok(fixture.verifiedAt && fixture.note, "Fixture verification date and schedule caveat must be documented.");
 assert.ok(html.includes('navigator.serviceWorker.register("/sw.js",{scope:"/"})'), "The page must register the offline service worker.");
 assert.ok(idSet.has("networkStatus"), "A connection status element is required.");
 assert.ok(html.includes('name="apple-mobile-web-app-capable"'), "iOS web-app metadata should be present.");
-assert.ok(serviceWorker.includes('const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg"]'), "The service worker must pre-cache the app shell.");
+assert.ok(serviceWorker.includes('const APP_SHELL = ["/", "/manifest.webmanifest", "/icon.svg", "/matchday.json"]'), "The service worker must pre-cache the app shell and fixture data.");
+assert.ok(serviceWorker.includes('url.pathname === "/matchday.json"'), "Fixture data should refresh from the network and fall back to cache offline.");
 assert.ok(serviceWorker.includes('request.mode === "navigate"'), "Navigation should use a network-first offline fallback.");
 assert.ok(serviceWorker.includes('url.origin !== self.location.origin'), "The service worker must ignore cross-origin requests.");
 assert.ok(serviceWorker.includes('request.method !== "GET"'), "The service worker must not cache non-GET requests.");

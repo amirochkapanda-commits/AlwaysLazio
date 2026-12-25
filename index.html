@@ -215,7 +215,7 @@
     const t=translations(),value=normalize(original);
     if(el.id==="heroLevel"){
       const match=value.match(/^(.+?) · LEVEL (\d+)$/i);
-      if(match){const keys={"ROOKIE":"Rookie","SUPPORTER":"Supporter","TIFOSO":"Tifoso","DIE HARD":"Die Hard","LEGG...":"Leggenda"};const label=keys[match[1]]||match[1];return (t[label]||label)+" · "+(language==="ru"?"УРОВЕНЬ":language==="it"?"LIVELLO":"LEVEL")+" "+match[2];}
+      if(match){const keys={"ROOKIE":"Rookie","SUPPORTER":"Supporter","TIFOSO":"Tifoso","DIE HARD":"Die Hard","LEGGENDA":"Leggenda"};const label=keys[match[1]]||match[1];return (t[label]||label)+" · "+(language==="ru"?"УРОВЕНЬ":language==="it"?"LIVELLO":"LEVEL")+" "+match[2];}
     }
     if(el.id==="dailyStatus"){
       const match=value.match(/^(\d+) \/ 3 DONE$/);

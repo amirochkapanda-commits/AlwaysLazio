@@ -237,7 +237,7 @@
     $("matchdayTitle").textContent=lang==="ru"?"Ближайшая игра":lang==="it"?"Prossima partita":"Next match";
     $("matchdayStatus").textContent=past?copy.past:copy.next;
     $("matchdayHome").textContent=f.homeTeam;$("matchdayAway").textContent=f.awayTeam;
-    $("matchdayCompetition").textContent=f.competition+" · "+copy.round+" "+String(f.roundNumber||17);
+    $("matchdayCompetition").textContent=f.competition+" · "+copy.round+" "+String(f.roundNumber||"");
     $("matchdayDate").textContent=new Intl.DateTimeFormat(matchdayLocale(),{weekday:"short",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:f.timeZone||"Europe/Rome",timeZoneName:"short"}).format(kickoff);
     $("matchdayVenue").textContent=f.venue;
     $("matchdayCountdownLabel").textContent=past?(lang==="ru"?"СТАТУС МАТЧА":lang==="it"?"STATO DELLA PARTITA":"MATCH STATUS"):copy.countdown;
@@ -261,7 +261,7 @@
       const f=await response.json();
       const kickoff=Date.parse(f.kickoff);
       const source=new URL(f.sourceUrl);
-      if(!f.id||!f.homeTeam||!f.awayTeam||!f.competition||!f.venue||!Number.isFinite(kickoff)||source.protocol!=="https:"||!source.hostname.endsWith("sslazio.it"))throw new Error("Invalid official fixture data");
+      if(!f.id||!f.homeTeam||!f.awayTeam||!f.competition||!f.venue||!Number.isFinite(kickoff)||source.protocol!=="https:"||!(source.hostname==="sslazio.it"||source.hostname.endsWith(".sslazio.it")))throw new Error("Invalid official fixture data");
       matchdayFixture=f;renderMatchday();
       if(matchdayTimer)clearInterval(matchdayTimer);
       matchdayTimer=setInterval(renderMatchday,60000);

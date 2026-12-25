@@ -12,7 +12,8 @@ A lightweight, mobile-first daily fan ritual for Lazio supporters.
 - Browser-language detection on first visit, with a saved manual language choice
 - Local progress persistence in the current browser
 - Responsive layout, installable web-app manifest and offline app shell
-- Service worker caches the main page and static app assets after the first online visit\n- Offline indicator with Russian, English and Italian labels
+- Service worker caches the main page and static app assets after the first online visit
+- Offline indicator with Russian, English and Italian labels
 
 ## Historical content sources
 

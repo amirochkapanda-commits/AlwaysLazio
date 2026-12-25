@@ -16,6 +16,14 @@ let lastRefreshError = null;
 let refreshInFlight = null;
 
 async function readFallback() {
+  const fallbackUrl = process.env.FALLBACK_CALENDAR_URL || "https://lazio-daily.onrender.com/matchday.json";
+  try {
+    const response = await fetch(fallbackUrl, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (response.ok) {
+      const remote = await response.json();
+      if (remote.season === "2026/2027" && Array.isArray(remote.fixtures) && remote.fixtures.length === 38) return remote;
+    }
+  } catch { /* use the repository snapshot if the static site is unavailable */ }
   return JSON.parse(await readFile(FALLBACK_PATH, "utf8"));
 }
 
@@ -95,10 +103,15 @@ const server = createServer(async (request, response) => {
       catch { sendJson(response, 503, { error: "calendar_unavailable" }, origin); return; }
     }
     const stale = !lastRefreshAt || Date.now() - Date.parse(lastRefreshAt) > REFRESH_INTERVAL;
-    if (TOKEN && stale) {
-      try { await refreshCalendar(); }
-      catch (error) {
-        if (!cachedCalendar) { sendJson(response, 503, { error: "provider_unavailable" }, origin); return; }
+    if (stale) {
+      if (TOKEN) {
+        try { await refreshCalendar(); }
+        catch (error) {
+          if (!cachedCalendar) { sendJson(response, 503, { error: "provider_unavailable" }, origin); return; }
+        }
+      } else {
+        try { cachedCalendar = await readFallback(); lastRefreshAt = new Date().toISOString(); }
+        catch { /* keep the last cached calendar */ }
       }
     }
     sendJson(response, 200, {
@@ -117,10 +130,13 @@ const server = createServer(async (request, response) => {
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log("LAZIO DAILY data API listening on " + PORT);
-  readFallback().then(data => { cachedCalendar = data; }).catch(error => {
+  readFallback().then(data => {
+    cachedCalendar = data;
+    lastRefreshAt = new Date().toISOString();
+    if (TOKEN) refreshCalendar().catch(error => console.error("Initial fixture refresh failed:", error.message));
+  }).catch(error => {
     lastRefreshError = "Static fallback could not be loaded: " + error.message;
   });
-  if (TOKEN) refreshCalendar().catch(error => console.error("Initial fixture refresh failed:", error.message));
   setInterval(() => {
     if (TOKEN) refreshCalendar().catch(error => console.error("Scheduled fixture refresh failed:", error.message));
   }, REFRESH_INTERVAL).unref();

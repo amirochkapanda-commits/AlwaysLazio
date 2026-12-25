@@ -16,7 +16,7 @@ This service is part of the existing AlwaysLazio repository and is deployed as t
 
 Set `FOOTBALL_DATA_TOKEN` in the Render dashboard for this web service. Never add the token to Git, frontend JavaScript, or the static site's environment. The API remains available with the bundled calendar before the token is configured.
 
-Optional: set `CORS_ORIGIN` to the exact public origin of the static site.
+Optional: set `CORS_ORIGIN` to the exact public origin of the static site. Set `FALLBACK_CALENDAR_URL` only if the static site's JSON URL changes.
 
 ## Local checks
 

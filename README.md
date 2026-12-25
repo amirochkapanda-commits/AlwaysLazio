@@ -4,14 +4,18 @@ A lightweight, mobile-first daily fan ritual for Lazio supporters.
 
 ## Features
 
-- Daily club-history quiz with answer explanations
-- Daily Lazio memory reveal
+- Daily club-history quiz with **16 historical questions** and answer explanations
+- Daily Lazio memory reveal with a **7-fact rotation**
 - Daily supporter pick
 - XP, five progression levels, daily streaks and collectible memories
 - Russian, English and Italian interface
 - Browser-language detection on first visit, with a saved manual language choice
 - Local progress persistence in the current browser
 - Responsive layout and installable web-app manifest
+
+## Historical content sources
+
+Historical quiz and memory facts are checked against the [official S.S. Lazio club history](https://www.sslazio.it/en/club/storia-del-club/storia), the [official club crest history](https://www.sslazio.it/en/club/storia-del-club/stemma), the [official honours page](https://www.sslazio.it/en/club/storia-del-club/palmares) and [Lega Serie A historical material](https://www.legaseriea.it/serie-a/news/la-lazio-compie-126-anni).
 
 ## Run locally
 
